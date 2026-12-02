@@ -3,6 +3,17 @@
 Le novità di ogni versione, scritte per chi usa l'app. Per i dettagli tecnici c'è il CHANGELOG nel
 repository. Le versioni 0.x sono di sviluppo: la 1.0.0 sarà la prima versione pubblica stabile.
 
+## Versione 0.11.0 — novembre 2026 · Report più solidi
+
+- **CO2 evitata calcolata con un metodo chiaro e uguale per tutti**: conta chi, senza il passaggio, avrebbe
+  usato la propria auto, con le emissioni della sua auto (fonte ISPRA), tolto il giro in più dell'autista.
+  Il testo del metodo è in Informazioni → Metodo di calcolo (per Mobility Manager e supervisor).
+- **Nel profilo** puoi indicare se la tua auto è ibrida plug-in, il suo segmento e, se vuoi, come verresti al
+  lavoro senza un passaggio: aiuta a rendere i numeri dell'azienda più giusti.
+- **Report PDF rifatto**: copertina, grafici, metodologia con fonti e limiti, qualità dei dati; anche l'Excel
+  ha un foglio sul metodo. Per il Mobility Manager: i valori di CO2 non sono più modificabili (resta il costo
+  al km), così i report restano confrontabili.
+
 ## Versione 0.10.0 — novembre 2026 · La tua foto, e tutto più su misura
 
 - **Foto del profilo**: puoi caricarne una e scegliere la parte da mostrare. La vedono i colleghi

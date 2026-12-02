@@ -63,7 +63,7 @@ async function provaFunzioni() {
   const { PassThrough } = require('stream');
   const { scriviReport } = require(path.join(BACKEND, 'utils/reportPdf'));
   const qualita = { ...m.nuovaQualita(), viaggi_completati: 5, viaggi_con_km_verificati: 4, viaggi_con_deviazione_non_calcolabile: 1, passeggeri_completati: 9, passeggeri_conteggiati: 7, esclusi_scenario: 1, esclusi_senza_auto: 1 };
-  qualita.fattori = { modello: 0, segmento_euro: 2, alimentazione: 4, media: 1 };
+  qualita.fattori = { segmento_euro: 2, alimentazione: 4, media: 1 };
   const mesi = {}; for (let i = 1; i <= 15; i++) mesi[`2025-${String(i > 12 ? i - 12 : i).padStart(2, '0')}`.replace(/^2025/, i > 12 ? '2026' : '2025')] = { km: 100 + i, co2_kg: 10 + i, costo: 20 + i, passaggi: i };
   const sedi = {}; for (let i = 1; i <= 14; i++) sedi[`Sede numero ${i} con un nome piuttosto lungo`] = { km: 50 * i, co2_kg: 5 * i, costo: 9 * i, passaggi: i };
   const report = { totali: { km_risparmiati: 110, co2_kg_risparmiata: 14.2, costo_risparmiato_eur: 22.75, viaggi_completati: 5, passeggeri_trasportati_totali: 9 },
@@ -153,7 +153,7 @@ async function main() {
     check('il metodo è dichiarato nel report', r.data?.metodo?.versione === 1 && /ISPRA/.test(r.data.metodo.fonte_fattori));
     check('qualità: viaggi e km verificati', q.viaggi_completati === 5 && q.viaggi_con_km_verificati === 4, JSON.stringify(q));
     check('qualità: passeggeri conteggiati ed esclusi', q.passeggeri_completati === 10 && q.passeggeri_conteggiati === 8 && q.esclusi_scenario === 1 && q.esclusi_senza_auto === 1, JSON.stringify(q));
-    check('qualità: da dove viene il fattore di ogni passeggero', q.fattori?.segmento_euro === 2 && q.fattori?.alimentazione === 5 && q.fattori?.media === 1 && q.fattori?.modello === 0, JSON.stringify(q.fattori));
+    check('qualità: da dove viene il fattore di ogni passeggero', q.fattori?.segmento_euro === 2 && q.fattori?.alimentazione === 5 && q.fattori?.media === 1 && !('modello' in q.fattori), JSON.stringify(q.fattori));
     check('qualità: deviazione non calcolabile per il viaggio senza km diretti', q.viaggi_con_deviazione_non_calcolabile === 1, String(q.viaggi_con_deviazione_non_calcolabile));
     r.data && check('per sede e per mese hanno la stessa CO2 del totale', vicino(Object.values(r.data.per_sede).reduce((s, g) => s + g.co2_kg, 0), 16.76, 0.01)
       && vicino(Object.values(r.data.per_mese).reduce((s, g) => s + g.co2_kg, 0), 16.76, 0.01));

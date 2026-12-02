@@ -32,7 +32,8 @@ function classeEuro(anno) {
 
 // Fattore di CO2 (g/km) di un'auto, e da dove viene. In ordine, il primo disponibile:
 // per segmento e classe Euro (ISPRA) → media per alimentazione (ISPRA) → auto media.
-// (Il livello «per modello» dalla tabella EEA si aggiunge davanti agli altri quando c'è la tabella.)
+// Niente livello «per modello»: i valori per modello (EEA, libretto) sono di omologazione, non
+// confrontabili con le stime su strada di ISPRA (docs/metodo-calcolo.md §6).
 function fattore({ alimentazione, segmento, anno } = {}) {
   if (!ALIMENTAZIONI.includes(alimentazione)) return { g_km: tabella.medie.sconosciuta, fonte: 'media' };
   const classe = classeEuro(anno);
@@ -56,7 +57,7 @@ function nuovaQualita() {
   return {
     viaggi_completati: 0, viaggi_con_km_verificati: 0, viaggi_con_deviazione_non_calcolabile: 0,
     passeggeri_completati: 0, passeggeri_conteggiati: 0, esclusi_scenario: 0, esclusi_senza_auto: 0,
-    fattori: { modello: 0, segmento_euro: 0, alimentazione: 0, media: 0 },
+    fattori: { segmento_euro: 0, alimentazione: 0, media: 0 },
   };
 }
 

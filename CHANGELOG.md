@@ -7,6 +7,35 @@ Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e l
 il [versionamento semantico](https://semver.org/lang/it/). Le versioni 0.x sono di sviluppo: la
 1.0.0 sarà la prima versione pubblica stabile.
 
+## [0.11.0] — 2026-11
+
+Rilascio interno di prova: non è pubblicato come release su GitHub.
+
+### Aggiunto
+- **Metodo di calcolo della CO2 evitata v1** (`docs/metodo-calcolo.md`, anche in Informazioni → Metodo
+  di calcolo per Mobility Manager e supervisor): uno solo per tutte le installazioni. Conta i passeggeri
+  con check-in che senza il passaggio avrebbero usato la propria auto, con il fattore di emissione
+  della **loro** auto, al netto della deviazione dell'autista (sottratta una volta per viaggio, mai un
+  risparmio negativo). Solo CO2 allo scarico.
+- **Fattori ISPRA 2022** (CC BY 4.0) per segmento e classe Euro (dall'anno di immatricolazione),
+  per alimentazione e auto media; tabella generata da `backend/scripts/fattori-ispra.js` dal file
+  originale della banca dati, conservato nel repository.
+- **Profilo**: «ibrida plug-in», segmento dell'auto e «Senza un passaggio, come verresti al lavoro?».
+- **Km del percorso diretto** salvati con quelli verificati (`rides.km_diretti`) per la deviazione.
+- **Report PDF «Benefici del carpooling»** con copertina, grafici per mese e per sede, metodologia con
+  fonte e limiti, qualità dei dati e «Realizzato con WayMatch»; foglio «Metodo e qualità» nell'Excel;
+  scheda «Metodo e qualità dei dati» nella pagina Report.
+
+### Modificato
+- La **CO2 al km non è più modificabile** dal Mobility Manager (si vede la media ISPRA in sola lettura);
+  il costo al km resta personalizzabile. I valori di CO2 personalizzati delle versioni precedenti non
+  si usano più. I report cambiano rispetto alla 0.10: prima si usava l'auto dell'autista.
+
+### Scelte del metodo
+- Nessun fattore per **modello** di auto: i valori per modello (dataset EEA, campo V.7 del libretto)
+  sono di omologazione, misurati in laboratorio, e non sono confrontabili con le stime su strada di
+  ISPRA. La motivazione è nel documento del metodo (§6).
+
 ## [0.10.0] — 2026-11
 
 Rilascio interno di prova: non è pubblicato come release su GitHub.
