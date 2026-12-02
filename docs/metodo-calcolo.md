@@ -138,6 +138,12 @@ metodo.
 
 - Sono stime del parco circolante per segmento, classe Euro e alimentazione, non misure su ogni
   veicolo; non si applicano correttivi.
+- **Non si usano valori per modello di auto.** Quelli disponibili (il dataset europeo dell'EEA sulle
+  nuove immatricolazioni, il campo V.7 del libretto di circolazione) sono valori di **omologazione**,
+  misurati in laboratorio sull'auto nuova (cicli NEDC o WLTP), mentre ISPRA stima le emissioni **su
+  strada**, in genere più alte. Usarli insieme darebbe fattori diversi per la stessa auto a seconda
+  di quanti dati ha inserito l'utente, e renderebbe i numeri meno confrontabili. Per usarli
+  servirebbe un correttivo tra omologazione e strada, che questo metodo non applica.
 - Elettrico e plug-in: vedi §4.
 - Lo scenario alternativo è dichiarato dagli utenti, non verificato.
 - I chilometri sono quelli del tragitto stimato, non misurati; il passeggero conta per l'intero

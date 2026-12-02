@@ -31,9 +31,10 @@ Rilascio interno di prova: non è pubblicato come release su GitHub.
   il costo al km resta personalizzabile. I valori di CO2 personalizzati delle versioni precedenti non
   si usano più. I report cambiano rispetto alla 0.10: prima si usava l'auto dell'autista.
 
-### Non ancora presente
-- Fattori per **modello** di auto (dataset EEA sulle nuove immatricolazioni): il servizio dei dati non era
-  raggiungibile; sarà una revisione del metodo.
+### Scelte del metodo
+- Nessun fattore per **modello** di auto: i valori per modello (dataset EEA, campo V.7 del libretto)
+  sono di omologazione, misurati in laboratorio, e non sono confrontabili con le stime su strada di
+  ISPRA. La motivazione è nel documento del metodo (§6).
 
 ## [0.10.0] — 2026-11
 
